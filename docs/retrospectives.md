@@ -14,14 +14,14 @@ Chacun écrit **seul 1 idée par colonne**, puis mise en commun.
 
 | Start (commencer à faire) | Stop (arrêter de faire) | Continue (continuer à faire) |
 |---|---|---|
-| | | |
+| Faire moins de faute d'orthographe | Éviter toute distraction | Notre niveau de rigueur |
 
 ### Actions pour le sprint suivant (2 maximum)
 
 | # | Action concrète et vérifiable | Comment saura-t-on qu'elle a été faite ? |
 |---|---|---|
-| 1 | | |
-| 2 | | |
+| 1 | Corriger le calcul de la médiane | Testé avec des valeurs dans une partie avec la règle médiane |
+| 2 | Implémenter l'hunanimité au premier tour | Testé avec des valeurs dans une partie |
 
 ### Réponses aux issues reçues
 
@@ -29,7 +29,7 @@ Aucune issue reçue : la revue croisée a été annulée pour la séance 3 (séa
 
 ### Run de CI avec l'étape de documentation
 
-- Lien du run : 
+- Lien du run : https://github.com/sftss/capi-planning-poker/actions/runs/47794803398
 
 ---
 
