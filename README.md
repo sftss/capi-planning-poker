@@ -55,6 +55,7 @@ Structure du sujet ici :
 - `projet` : texte non vide ;
 - `fonctionnalites` : liste non vide ; chaque élément a un `id` unique et un `titre`, tous deux non vides ;
 - Exemple complet dans `exemples/backlog.json` ;
+- Export final : `exemples/estimations.json` ; sauvegarde café : `exemples/sauvegarde.json` (produits en jouant une partie) ;
 
 ## Organisation du code
 

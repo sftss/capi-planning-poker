@@ -34,6 +34,13 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : non
 - **Ce que nous avons vérifié** : à compléter. (L'IA a joué un scénario simulé : revote puis validation, pause café, reprise après un chemin de sauvegarde erroné, export final ; `pytest` vert ; pdoc lancé en local.)
 - **Ce que nous avons changé ou rejeté, et pourquoi** : à compléter.
 
+### 2026-12-07 : Tests de sauvegarde / reprise et fichiers d'exemple (US-05, CU-01 ext. 2b et 4a)
+
+- **Demande (résumé fidèle)** : écrire `tests/test_persistence.py` : aller-retour sauvegarde puis chargement qui retrouve le même état (joueurs, règle, backlog, estimations, fonctionnalité courante), reprise de la partie, contenu de l'export, et refus propre d'une sauvegarde invalide (bonus S3). Produire `exemples/sauvegarde.json` et `exemples/estimations.json` en jouant une partie avec l'application, et les sortir du `.gitignore`. Docstrings du moteur de règles non demandées à l'IA.
+- **Résultat** : à compléter (accepté / modifié / rejeté).
+- **Ce que nous avons vérifié** : à compléter. (L'IA a lancé `pytest` : 21 tests verts.)
+- **Ce que nous avons changé ou rejeté, et pourquoi** : à compléter.
+
 ## Bilan (à compléter en séance 4, 3 lignes)
 
 - Nombre d'entrées et de propositions rejetées ou corrigées :
