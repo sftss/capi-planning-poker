@@ -1,7 +1,7 @@
 # AI_LOG.md : journal d'usage de l'IA
 
 > À placer à la racine du dépôt. À remplir **au fil de l'eau**, pas en fin de projet. Une entrée par tâche (pas par message), en 5 lignes.
-> Rappel : l'IA est autorisée pour le **code de production** et la **configuration d'outils** uniquement. Qui a fait la demande, les fichiers touchés et les commits se retrouvent dans l'historique Git : ne les recopiez pas.
+> Rappel : l'IA est autorisée pour le **code de production** et la **configuration d'outils**. Qui a fait la demande, les fichiers touchés et les commits se retrouvent dans l'historique Git : ne les recopiez pas.
 
 ## Outils utilisés (à remplir une fois)
 
@@ -39,6 +39,13 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : non
 - **Demande (résumé fidèle)** : écrire `tests/test_persistence.py` : aller-retour sauvegarde puis chargement qui retrouve le même état (joueurs, règle, backlog, estimations, fonctionnalité courante), reprise de la partie, contenu de l'export, et refus propre d'une sauvegarde invalide (bonus S3). Produire `exemples/sauvegarde.json` et `exemples/estimations.json` en jouant une partie avec l'application, et les sortir du `.gitignore`. Docstrings du moteur de règles non demandées à l'IA.
 - **Résultat** : à compléter (accepté / modifié / rejeté).
 - **Ce que nous avons vérifié** : à compléter. (L'IA a lancé `pytest` : 21 tests verts.)
+- **Ce que nous avons changé ou rejeté, et pourquoi** : à compléter.
+
+### 2026-12-07 : Docstrings du moteur de règles et brouillons des ADR (US-02, US-03, US-04)
+
+- **Demande (résumé fidèle)** : rédiger les docstrings de `evaluate`, `StrictRule.decide` et `MedianRule.decide` en les reliant à la table de décision de R2 ; préparer les brouillons d'ADR-01 et d'ADR-02 et préremplir les estimations de la rétrospective finale ; corriger les fautes d'orthographe de la partie A.
+- **Résultat** : à compléter (accepté / modifié / rejeté).
+- **Ce que nous avons vérifié** : à compléter.
 - **Ce que nous avons changé ou rejeté, et pourquoi** : à compléter.
 
 ## Bilan (à compléter en séance 4, 3 lignes)

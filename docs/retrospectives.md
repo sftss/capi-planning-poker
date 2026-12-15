@@ -14,14 +14,14 @@ Chacun écrit **seul 1 idée par colonne**, puis mise en commun.
 
 | Start (commencer à faire) | Stop (arrêter de faire) | Continue (continuer à faire) |
 |---|---|---|
-| Faire moins de faute d'orthographe | Éviter toute distraction | Notre niveau de rigueur |
+| Faire moins de fautes d'orthographe | Éviter toute distraction | Notre niveau de rigueur |
 
 ### Actions pour le sprint suivant (2 maximum)
 
 | # | Action concrète et vérifiable | Comment saura-t-on qu'elle a été faite ? |
 |---|---|---|
 | 1 | Corriger le calcul de la médiane | Testé avec des valeurs dans une partie avec la règle médiane |
-| 2 | Implémenter l'hunanimité au premier tour | Testé avec des valeurs dans une partie |
+| 2 | Implémenter l'unanimité au premier tour | Testé avec des valeurs dans une partie |
 
 ### Réponses aux issues reçues
 
@@ -39,7 +39,9 @@ Aucune issue reçue : la revue croisée a été annulée pour la séance 3 (séa
 
 | US | Estimation (points) | Temps réel passé | Commentaire |
 |---|---|---|---|
-| | | | |
+| US-02 (règle stricte) | 3 | | |
+| US-03 (médiane) | 5 | | |
+| US-04 (unanimité au premier tour) | 3 | | |
 
 Conclusion sur l'estimation en difficulté (2 lignes) :
 

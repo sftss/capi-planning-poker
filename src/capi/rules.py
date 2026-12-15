@@ -15,7 +15,7 @@ from statistics import median
 
 @dataclass(frozen=True)
 class Decision:
-    """Résultat d'un tour : ``validated`` et, si valid la carte retenue (sinon ``None``)"""
+    """Résultat d'un tour : ``validated`` et, si validé, la carte retenue (sinon ``None``)"""
 
     validated: bool
     value: str | None = None
@@ -42,6 +42,20 @@ class StrictRule(Rule):
     name = "strict"
 
     def decide(self, votes: Sequence[str]) -> Decision:
+        """Applique la règle stricte : l'unanimité sur une carte numérique.
+
+        Paramètres :
+
+        - `votes` : les cartes révélées du tour, une par joueur.
+
+        Retour : une `Decision` validée avec la carte commune, sinon non validée (revote).
+
+        Table de décision (`rendus/R2.md`) :
+
+        - ligne 1 : toutes les cartes identiques, la valeur est validée ;
+        - lignes 2 et 3 : une seule carte différente, revote, même après le premier tour ;
+        - une unanimité sur "?" ou "café" ne valide rien, ce ne sont pas des estimations.
+        """
         if votes and len(set(votes)) == 1 and votes[0] in _CARD_VALUES:
             return Decision(validated=True, value=votes[0])
         return Decision(validated=False)
@@ -53,6 +67,23 @@ class MedianRule(Rule):
     name = "mediane"
 
     def decide(self, votes: Sequence[str]) -> Decision:
+        """Applique la règle médiane aux cartes d'un tour.
+
+        Paramètres :
+
+        - `votes` : les cartes révélées du tour, une par joueur.
+
+        Retour : une `Decision` validée avec la carte médiane, ou non validée (revote)
+        si la liste est vide ou contient une carte non numérique.
+
+        Table de décision (`rendus/R2.md`) :
+
+        - ligne 5 : la médiane est une carte, elle est retenue ;
+        - ligne 6 : nombre pair de votes, moyenne des deux valeurs centrales,
+          arrondie à la carte supérieure ("1/2" vaut 0,5) ;
+        - ligne 7 : égalité entre deux groupes, même calcul, donc carte supérieure à la moyenne ;
+        - ligne 8 : une carte "?" force un revote.
+        """
         if not votes or any(card not in _CARD_VALUES for card in votes):
             return Decision(validated=False)
         mid = median([_CARD_VALUES[card] for card in votes])
@@ -70,7 +101,22 @@ def rule_from_name(name: str) -> Rule:
 
 
 def evaluate(votes: Sequence[str], rule: Rule, round_number: int) -> Decision:
-    """Décide du tour ; le premier tour impose l'unanimité, quelle que soit la règle"""
+    """Décide du résultat d'un tour : point d'entrée du moteur de règles.
+
+    Paramètres :
+
+    - `votes` : les cartes révélées du tour, une par joueur ;
+    - `rule` : la règle choisie à la configuration de la partie ;
+    - `round_number` : le numéro du tour sur la fonctionnalité courante, à partir de 1.
+
+    Retour : la `Decision` du tour (validé avec une carte, ou revote).
+
+    Table de décision (`rendus/R2.md`) :
+
+    - ligne 4 : au premier tour, l'unanimité est exigée quelle que soit la règle
+      (5, 5, 8 en médiane donne un revote) ;
+    - à partir du deuxième tour, la règle choisie s'applique (lignes 3 et 5 à 8).
+    """
     if round_number <= 1:
         return StrictRule().decide(votes)
     return rule.decide(votes)
