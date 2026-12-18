@@ -63,3 +63,12 @@ Structure du sujet ici :
 - `src/capi/persistence.py` : export des estimations, sauvegarde et reprise d'une partie (conversion JSON) ;
 - `src/capi/cli.py` : interface console, sans règle de jeu ;
 - `tests/` : tests pytest ;
+
+## Choix et limites
+
+- Python a été choisi pour obtenir rapidement une application console testable, sans dépendance d'exécution supplémentaire.
+- La logique des règles est séparée de l'interface ; le revers est qu'un changement de règle reste visible dans la configuration de `cli.py`.
+- Les joueurs votent sur un même poste et les saisies sont cachées dans le terminal avec `getpass`, pas avec un mécanisme réseau ou une interface graphique.
+- Les fichiers JSON doivent suivre les formats décrits ci-dessus ; une sauvegarde avec une version ou une règle inconnue est refusée.
+- Au premier tour, toutes les règles exigent l'unanimité ; à partir du deuxième tour, la règle choisie s'applique.
+- La carte café suspend seulement une partie où tous les joueurs l'ont choisie ; elle n'est pas une difficulté estimée.

@@ -39,18 +39,27 @@ Aucune issue reçue : la revue croisée a été annulée pour la séance 3 (séa
 
 | US | Estimation (points) | Temps réel passé | Commentaire |
 |---|---|---|---|
-| US-02 (règle stricte) | 3 | | |
-| US-03 (médiane) | 5 | | |
-| US-04 (unanimité au premier tour) | 3 | | |
+| US-02 (règle stricte) | 3 | Non mesuré | L'implémentation existante est la plus petite des trois règles, mais le temps n'a pas été relevé |
+| US-03 (médiane) | 5 | Non mesuré | Plusieurs cas limites ont été prévus ; le temps n'a pas été relevé séquence par séquence |
+| US-04 (unanimité au premier tour) | 3 | Non mesuré | La règle a été centralisée dans `evaluate()` ; aucun relevé chronométré n'est disponible |
 
 Conclusion sur l'estimation en difficulté (2 lignes) :
+
+Le planning poker a produit des difficultés relatives mais pas des durées. S'ils existaient des sprints suivants, il faudrait relever le temps par US pour vérifier
+si une US estimée 5 demande plus de travail qu'une US estimée 3.
 
 ### 2. Une pratique
 
 Parmi la programmation par paires, les tests écrits avant le code, l'intégration continue et la revue croisée : **laquelle vous a été la plus utile, laquelle vous a le plus gênés ?** Pourquoi, avec un exemple précis de votre projet (3 lignes) :
 
+La CI nous a été la plus utile, elle a lancé automatiquement les tests sur chaque push, puis produit
+l'artefact de documentation pdoc. Les tests écrits avant le code nous ont aidés à tracer les lignes de la table
+de décision aux critères d'acceptation. Revue croisée à distance a été annulée.
+
 ### 3. L'IA
 
 - Tâches où elle a fait gagner du temps, et tâches où elle en a fait perdre (d'après `AI_LOG.md`) :
-- Nombre de propositions rejetées ou corrigées :
-- Ce que nous ferions différemment :
+  Gain : génération initiale du squelette, implémentation export/sauvegarde.
+  Perte potentielle : certains brouillons demandent une relecture ligne à ligne, et des corrections au niveau des commentaires pour qu'ils soient plus lisible par un humain.
+- Nombre de propositions rejetées ou corrigées : **XXXX**
+- Ce que nous ferions différemment : demander des changements plus petits, vérifier chaque proposition avec les tests et mettre à jour `AI_LOG.md` immédiatement après chaque tâche.

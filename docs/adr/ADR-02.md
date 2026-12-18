@@ -1,7 +1,7 @@
 # ADR-02 : décisions sur les règles de validation
 
 - **Date** : 07/12/2026
-- **Statut** : proposée
+- **Statut** : acceptée
 - **Auteurs** : binôme B2-11
 - **Liens** : US-02, US-03, US-04, CA-02.1 à CA-04.1, table de décision de `rendus/R2.md`, PR #5
 

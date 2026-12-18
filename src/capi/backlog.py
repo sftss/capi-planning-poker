@@ -29,14 +29,11 @@ def load_backlog(path: str | Path) -> Backlog:
     """Lit un fichier JSON et renvoie le backlog ou lève BacklogError"""
     p = Path(path)
     try:
-        # tolère le BOM ajouté par certains éditeurs Windows.
+        # tolère le BOM
         text = p.read_text(encoding="utf-8-sig")
-    except FileNotFoundError:
-        raise BacklogError(f"Fichier introuvable : {p}") from None
-    except (OSError, UnicodeDecodeError) as err:
-        raise BacklogError(f"Fichier illisible : {p} ({err})") from None
-    try:
-        data = json.loads(text)
+    except FileNotFoundError: raise BacklogError(f"Fichier introuvable : {p}") from None
+    except (OSError, UnicodeDecodeError) as err: raise BacklogError(f"Fichier illisible : {p} ({err})") from None
+    try: data = json.loads(text)
     except json.JSONDecodeError as err:
         raise BacklogError(
             f"JSON invalide dans {p} : {err.msg} (ligne {err.lineno}, colonne {err.colno})"
@@ -46,19 +43,16 @@ def load_backlog(path: str | Path) -> Backlog:
 
 def _clean(value: object) -> str | None:
     """Texte sans espaces autour ou None si la valeur n'est pas un texte non vide"""
-    if isinstance(value, str) and value.strip():
-        return value.strip()
+    if isinstance(value, str) and value.strip(): return value.strip()
     return None
 
 
 def parse_backlog(data: object) -> Backlog:
-    """Valide la structure d'un backlog déjà décodé, ou lève BacklogError."""
-    if not isinstance(data, dict):
-        raise BacklogError("Backlog invalide : la racine du fichier doit être un JSON")
+    """Valide la structure d'un backlog déjà décodé ou lève BacklogError"""
+    if not isinstance(data, dict): raise BacklogError("Backlog invalide : la racine du fichier doit être un JSON")
 
     projet = _clean(data.get("projet"))
-    if projet is None:
-        raise BacklogError("Backlog invalide : la clé 'projet' doit être un texte non vide")
+    if projet is None: raise BacklogError("Backlog invalide : la clé 'projet' doit être un texte non vide")
 
     items = data.get("fonctionnalites")
     if not isinstance(items, list):

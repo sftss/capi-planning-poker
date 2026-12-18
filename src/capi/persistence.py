@@ -55,7 +55,7 @@ def game_from_state(data: object) -> Game:
         raise SaveError(f"Sauvegarde invalide : version '{data.get('version')}' non prise en charge")
 
     rule_name = data.get("regle")
-    if rule_name not in RULES:
+    if not isinstance(rule_name, str) or rule_name not in RULES:
         raise SaveError(f"Sauvegarde invalide : règle '{rule_name}' inconnue")
 
     players = data.get("joueurs")

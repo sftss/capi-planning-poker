@@ -1,8 +1,6 @@
 """Tests : export final, sauvegarde café et reprise (US-05, CU-01 ext. 2b et 4a)"""
 
-import json
-
-import pytest
+import json, pytest
 
 from capi.backlog import Backlog, Feature
 from capi.game import Game
@@ -20,14 +18,13 @@ BACKLOG = Backlog(
 
 
 def play_round(game, cards):
-    """Fait voter chaque joueur dans l'ordre, puis révèle les cartes"""
-    for player, card in zip(game.players, cards):
-        game.cast_vote(player, card)
+    # Fait voter chaque joueur dans l'ordre, puis révèle les cartes
+    for player, card in zip(game.players, cards): game.cast_vote(player, card)
     game.reveal()
 
 
 def game_with_f1_estimated():
-    """Partie en règle médiane : F1 validée à 5, F2 en cours, tout le monde joue café"""
+    # Partie en règle médiane => F1 validée à 5, F2 en cours, tout le monde joue café
     game = Game(["Alice", "Bob", "Chloé"], BACKLOG, MedianRule())
     play_round(game, ["5", "5", "5"])
     game.decide()
@@ -57,7 +54,7 @@ def test_reprise_continue_la_partie_ou_elle_s_etait_arretee(tmp_path):
     path = tmp_path / "sauvegarde.json"
     save_game(game_with_f1_estimated(), path)
     game = load_game(path)
-    # Agir : F2 au tour 1 sans unanimité, puis médiane au tour 2
+    # Agir (F2 au tour 1 sans unanimité, puis médiane au tour 2)
     play_round(game, ["3", "5", "8"])
     assert not game.decide().validated
     game.start_next_round()
@@ -98,14 +95,13 @@ def test_sauvegarde_illisible_refusee(tmp_path, contenu):
     path = tmp_path / "sauvegarde.json"
     path.write_text(contenu, encoding="utf-8")
     # Agir / Vérifier
-    with pytest.raises(SaveError):
-        load_game(path)
-
+    with pytest.raises(SaveError): load_game(path)
 
 @pytest.mark.parametrize(
     "champ, valeur",
     [
         ("regle", "majorite"),
+        ("regle", ["mediane"]),
         ("joueurs", ["Alice"]),
         ("estimations", {"F9": "5"}),
         ("estimations", {"F1": "?"}),
@@ -113,6 +109,7 @@ def test_sauvegarde_illisible_refusee(tmp_path, contenu):
         ("backlog", {"projet": "X", "fonctionnalites": []}),
     ],
 )
+
 def test_sauvegarde_incoherente_refusee(tmp_path, champ, valeur):
     # Préparer : une sauvegarde valide dont on abîme un seul champ
     state = game_to_state(game_with_f1_estimated())
@@ -120,10 +117,7 @@ def test_sauvegarde_incoherente_refusee(tmp_path, champ, valeur):
     path = tmp_path / "sauvegarde.json"
     path.write_text(json.dumps(state), encoding="utf-8")
     # Agir / Vérifier
-    with pytest.raises(SaveError):
-        load_game(path)
-
+    with pytest.raises(SaveError): load_game(path)
 
 def test_sauvegarde_absente_refusee(tmp_path):
-    with pytest.raises(SaveError):
-        load_game(tmp_path / "absente.json")
+    with pytest.raises(SaveError): load_game(tmp_path / "absente.json")

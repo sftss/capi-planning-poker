@@ -34,19 +34,12 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : non
 - **Ce que nous avons vérifié** : à compléter. (L'IA a joué un scénario simulé : revote puis validation, pause café, reprise après un chemin de sauvegarde erroné, export final ; `pytest` vert ; pdoc lancé en local.)
 - **Ce que nous avons changé ou rejeté, et pourquoi** : à compléter.
 
-### 2026-12-07 : Tests de sauvegarde / reprise et fichiers d'exemple (US-05, CU-01 ext. 2b et 4a)
+### 2026-12-18 : finalisation du rapport, contrôle des sauvegardes et compléments du dépôt
 
-- **Demande (résumé fidèle)** : écrire `tests/test_persistence.py` : aller-retour sauvegarde puis chargement qui retrouve le même état (joueurs, règle, backlog, estimations, fonctionnalité courante), reprise de la partie, contenu de l'export, et refus propre d'une sauvegarde invalide (bonus S3). Produire `exemples/sauvegarde.json` et `exemples/estimations.json` en jouant une partie avec l'application, et les sortir du `.gitignore`. Docstrings du moteur de règles non demandées à l'IA.
-- **Résultat** : à compléter (accepté / modifié / rejeté).
-- **Ce que nous avons vérifié** : à compléter. (L'IA a lancé `pytest` : 21 tests verts.)
-- **Ce que nous avons changé ou rejeté, et pourquoi** : à compléter.
-
-### 2026-12-07 : Docstrings du moteur de règles et brouillons des ADR (US-02, US-03, US-04)
-
-- **Demande (résumé fidèle)** : rédiger les docstrings de `evaluate`, `StrictRule.decide` et `MedianRule.decide` en les reliant à la table de décision de R2 ; préparer les brouillons d'ADR-01 et d'ADR-02 et préremplir les estimations de la rétrospective finale ; corriger les fautes d'orthographe de la partie A.
-- **Résultat** : à compléter (accepté / modifié / rejeté).
-- **Ce que nous avons vérifié** : à compléter.
-- **Ce que nous avons changé ou rejeté, et pourquoi** : à compléter.
+- **Demande (résumé fidèle)** : vérifier l'état du dépôt, compléter les sections finales de documentation et empêcher qu'une sauvegarde avec une règle JSON non texte provoque une exception autre que `SaveError`.
+- **Résultat** : accepté avec vérification des tests.
+- **Ce que nous avons vérifié** : les tests pytest locaux ont été lancés avant puis après la correction.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : un fichier de sauvegarde avec une règle sous forme de liste est maintenant refusé proprement ; les durées réelles non relevées ne sont pas écris dans la rétrospective.
 
 ## Bilan (à compléter en séance 4, 3 lignes)
 

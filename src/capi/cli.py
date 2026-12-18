@@ -1,4 +1,4 @@
-"""Interface console, contient aucune règle de jeu : tout passe par game, backlog et persistence"""
+"""Interface console, contient aucune règle de jeu => tout passe par game, backlog et persistence"""
 
 from __future__ import annotations
 
@@ -35,15 +35,12 @@ def configure_players(input_fn: InputFn, print_fn: PrintFn) -> list[str]:
         try:
             count = parse_player_count(input_fn("Nombre de joueurs : "))
             break
-        except ConfigError as err:
-            print_fn(err)
+        except ConfigError as err: print_fn(err)
 
     pseudos: list[str] = []
     while len(pseudos) < count:
-        try:
-            pseudos.append(validate_pseudo(input_fn(f"Pseudo du joueur {len(pseudos) + 1} : "), pseudos))
-        except ConfigError as err:
-            print_fn(err)
+        try: pseudos.append(validate_pseudo(input_fn(f"Pseudo du joueur {len(pseudos) + 1} : "), pseudos))
+        except ConfigError as err: print_fn(err)
     return pseudos
 
 
@@ -51,12 +48,8 @@ def configure_rule(input_fn: InputFn, print_fn: PrintFn) -> Rule:
     """Demande la règle de validation"""
     while True:
         choice = input_fn("Règle de validation (strict / mediane) : ").strip().lower()
-
-        if choice in {"strict", "stricte"}:
-            return StrictRule()
-
-        if choice in {"mediane", "median", "médiane"}:
-            return MedianRule()
+        if choice in {"strict", "stricte"}: return StrictRule()
+        if choice in {"mediane", "median", "médiane"}: return MedianRule()
 
         print_fn("Règle refusée")
 
@@ -67,11 +60,9 @@ def load_backlog_interactive(first_path: str | None, input_fn: InputFn, print_fn
     while True:
         if path is None:
             answer = input_fn(f"Fichier backlog JSON (q pour abandonner) [{DEFAULT_BACKLOG}] : ").strip()
-            if answer.lower() == "q":
-                return None
+            if answer.lower() == "q": return None
             path = answer or DEFAULT_BACKLOG
-        try:
-            return load_backlog(path)
+        try: return load_backlog(path)
         except BacklogError as err:
             print_fn(err)
             path = None
@@ -81,20 +72,16 @@ def load_save_interactive(input_fn: InputFn, print_fn: PrintFn) -> Game | None:
     """Charge une sauvegarde (2b) ; redemande si erreur, None si abandon"""
     while True:
         answer = input_fn(f"Fichier de sauvegarde (q pour abandonner) [{DEFAULT_SAVE}] : ").strip()
-        if answer.lower() == "q":
-            return None
-        try:
-            return load_game(answer or DEFAULT_SAVE)
-        except SaveError as err:
-            print_fn(err)
+        if answer.lower() == "q": return None
+        try: return load_game(answer or DEFAULT_SAVE)
+        except SaveError as err: print_fn(err)
 
 
 def new_game(backlog_path: str | None, input_fn: InputFn, print_fn: PrintFn) -> Game | None:
     """Configure une nouvelle parti, None si Scrum Master abandonne"""
     # backlog est chargé en premier
     backlog = load_backlog_interactive(backlog_path, input_fn, print_fn)
-    if backlog is None:
-        return None
+    if backlog is None: return None
     pseudos = configure_players(input_fn, print_fn)
     rule = configure_rule(input_fn, print_fn)
     return Game(pseudos, backlog, rule)
@@ -105,8 +92,7 @@ def choose_start(input_fn: InputFn, print_fn: PrintFn) -> str:
     while True:
         choice = input_fn("[n] Nouvelle partie  [r] Reprendre une partie  [q] Quitter : ")
         choice = choice.strip().lower()
-        if choice in {"n", "r", "q"}:
-            return choice
+        if choice in {"n", "r", "q"}: return choice
         print_fn("Choix refusé : saisissez n, r ou q")
 
 
@@ -118,19 +104,17 @@ def run_votes(game: Game, secret_fn: InputFn, print_fn: PrintFn) -> dict[str, st
             try:
                 game.cast_vote(player, secret_fn(f"{player}, votre carte ({cards}) : "))
                 break
-            except VoteError as err:
-                print_fn(err)
+            except VoteError as err: print_fn(err)
     return game.reveal()
 
 
 def play_round(game: Game, secret_fn: InputFn, print_fn: PrintFn) -> RoundOutcome:
-    """Joue un tour : validation, revote, ou pause café si tout le monde a joué café"""
+    """Joue un tour => validation, revote, ou pause café si tout le monde a joué café"""
     print_fn(f"\n--- Tour {game.round_number} ---")
 
     votes = run_votes(game, secret_fn, print_fn)
     print_fn("\nCartes révélées :")
-    for player, card in votes.items():
-        print_fn(f"  {player} : {card}")
+    for player, card in votes.items(): print_fn(f"  {player} : {card}")
 
     if game.is_coffee_break:
         return RoundOutcome.COFFEE
@@ -178,9 +162,7 @@ def main(
     print_fn: PrintFn = print,
 ) -> int:
     parser = argparse.ArgumentParser(prog="capi", description="Planning poker en console")
-    parser.add_argument(
-        "backlog", nargs="?", help="fichier backlog JSON : lance directement une nouvelle partie"
-    )
+    parser.add_argument("backlog", nargs="?", help="fichier backlog JSON : lance directement une nouvelle partie")
     parser.add_argument("--sauvegarde", default=DEFAULT_SAVE, help=f"fichier écrit à la pause café (défaut : {DEFAULT_SAVE})")
     parser.add_argument("--export", default=DEFAULT_EXPORT, help=f"fichier des résultats (défaut : {DEFAULT_EXPORT})")
     args = parser.parse_args(argv)
@@ -188,12 +170,9 @@ def main(
     try:
         print_fn("=== CAPI : planning poker ===")
         choice = "n" if args.backlog else choose_start(input_fn, print_fn)
-        if choice == "q":
-            return 0
-        if choice == "r":
-            game = load_save_interactive(input_fn, print_fn)
-        else:
-            game = new_game(args.backlog, input_fn, print_fn)
+        if choice == "q": return 0
+        if choice == "r": game = load_save_interactive(input_fn, print_fn)
+        else: game = new_game(args.backlog, input_fn, print_fn)
         if game is None:
             print_fn("Aucune partie créée")
             return 1
@@ -203,5 +182,4 @@ def main(
         return 1
 
 
-if __name__ == "__main__":
-    sys.exit(main())
+if __name__ == "__main__": sys.exit(main())

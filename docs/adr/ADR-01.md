@@ -1,7 +1,7 @@
 # ADR-01 : choix du langage et de l'organisation du code
 
 - **Date** : 07/12/2026
-- **Statut** : proposée
+- **Statut** : acceptée
 - **Auteurs** : binôme B2-11
 - **Liens** : US-01, US-06, PR #3 et #4
 
