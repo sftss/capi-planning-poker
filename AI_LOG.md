@@ -18,7 +18,7 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : non
 - **Demande (résumé fidèle)** : écrire en Python un squelette qui sépare moteur (`backlog.py`, `game.py`) et interface console (`cli.py`) : saisie du nombre de joueurs et des pseudos avec messages d'erreur (CU-01, 1a), chargement backlog JSON avec gestion des erreurs (extension 2a), vote caché puis révélation. Ajout aussi de `pyproject.toml`, `.gitignore` et du README. Contexte fourni : fiche S1, R0.md, énoncé du projet. Aucun test demandé à l'IA.
 - **Résultat** : modifié.
 - **Ce que nous avons vérifié** : l'IA a lancé le programme avec des entrées simulées (joueur unique, pseudo vide ou en double, fichier absent, backlog vide ou mal formé, abandon). Notre lecture ligne à ligne et notre essai manuel : OK.
-- **Ce que nous avons changé ou rejeté, et pourquoi** : reforumation, simplication de certains passsages
+- **Ce que nous avons changé ou rejeté, et pourquoi** : reformulation et simplification de certains passages
 
 ### 2026-11-11 : Workflow d'intégration continue GitHub Actions (US-02, US-03, US-04)
 
@@ -39,10 +39,10 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : non
 - **Demande (résumé fidèle)** : vérifier l'état du dépôt, compléter les sections finales de documentation et empêcher qu'une sauvegarde avec une règle JSON non texte provoque une exception autre que `SaveError`.
 - **Résultat** : accepté avec vérification des tests.
 - **Ce que nous avons vérifié** : les tests pytest locaux ont été lancés avant puis après la correction.
-- **Ce que nous avons changé ou rejeté, et pourquoi** : un fichier de sauvegarde avec une règle sous forme de liste est maintenant refusé proprement ; les durées réelles non relevées ne sont pas écris dans la rétrospective.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : un fichier de sauvegarde avec une règle sous forme de liste est maintenant refusé proprement ; les durées réelles non relevées ne sont pas écrites dans la rétrospective.
 
 ## Bilan (à compléter en séance 4, 3 lignes)
 
-- Nombre d'entrées et de propositions rejetées ou corrigées :
-- Tâches où l'IA a fait gagner du temps :
-- Tâches où l'IA a fait perdre du temps :
+- Nombre d'entrées et de propositions rejetées ou corrigées : 4 entrées ; 2 propositions corrigées (squelette reformulé et simplifié, commentaires du YAML de CI réécrits), aucune rejetée.
+- Tâches où l'IA a fait gagner du temps : le squelette initial (US-01, US-06), l'export JSON et la sauvegarde / reprise (US-05), la configuration de la CI.
+- Tâches où l'IA a fait perdre du temps : la relecture ligne à ligne de ses propositions et la réécriture de commentaires trop longs / peu lisibles.

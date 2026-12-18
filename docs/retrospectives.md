@@ -52,9 +52,7 @@ La difficulté estimée classe bien les US entre elles, elle ne donne pas une du
 
 ### 2. Une pratique
 
-Parmi la programmation par paires, les tests écrits avant le code, l'intégration continue et la revue croisée : **laquelle vous a été la plus utile, laquelle vous a le plus gênés ?** Pourquoi, avec un exemple précis de votre projet (3 lignes) :
-
-La CI nous a été la plus utile, elle a lancé automatiquement les tests sur chaque push, puis produit l'artefact de documentation pdoc. Les tests écrits avant le code nous ont aidés à tracer les lignes de la table de décision aux critères d'acceptation. La revue croisée a été annulée (séance en distanciel).
+Parmi la programmation par paires, les tests écrits avant le code, l'intégration continue et la revue croisée : **laquelle vous a été la plus utile, laquelle vous a le plus gênés ?** : la CI nous a été la plus utile, elle a lancé automatiquement les tests sur chaque push, puis produit l'artefact de documentation pdoc. Les tests écrits avant le code nous ont aidés à tracer les lignes de la table de décision aux critères d'acceptation. La revue croisée a été annulée (séance en distanciel).
 
 ### 3. L'IA
 
