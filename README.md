@@ -36,11 +36,30 @@ Pendant le vote, la carte tapée par chaque joueur n'est pas affichée. Toutes l
 pytest
 ```
 
-La CI (GitHub Actions) lance les tests à chaque push et PR vers `main`, puis génère la documentation du code avec pdoc. En local : `pip install pdoc && pdoc capi -o site`.
+La CI (GitHub Actions) lance les tests à chaque push et PR vers `main`, puis génère la documentation du code avec pdoc.
+
+## Documentation générée
+
+La documentation n'est pas commitée, elle est produite par la CI à chaque run.
+
+- **Sur GitHub** : onglet [Actions](https://github.com/sftss/capi-planning-poker/actions/workflows/ci.yml), ouvrir le dernier run vert, puis télécharger l'artefact `documentation` (archive zip, ouvrir `index.html`) ;
+- **En local** : `pip install pdoc && pdoc capi -o site`, puis ouvrir `site/index.html`.
+
+## Règles de validation
+
+La règle est choisie au lancement d'une nouvelle partie, à la question `Règle de validation (strict / mediane)` ; elle est enregistrée dans l'export et dans la sauvegarde.
+
+- **Premier tour, toutes règles** : la valeur n'est validée qu'à l'unanimité ; sinon, revote ;
+- **`strict`** : l'unanimité est exigée à chaque tour ;
+- **`mediane`** : à partir du deuxième tour, la médiane des cartes est retenue. Avec un nombre pair de votes, la moyenne des deux valeurs centrales est arrondie à la carte supérieure (3, 5 donne 5 ; 3, 3, 8, 8 donne 8). « 1/2 » vaut 0,5 ;
+- **Carte `?`** : un seul « ? » force un revote, quelle que soit la règle ;
+- **Carte `café`** : si tous les joueurs la jouent, la partie est sauvegardée ; un « café » isolé entraîne un revote.
+
+Les décisions et les options écartées sont détaillées dans `docs/adr/ADR-02.md` ; la table de décision est dans `rendus/R2.md`.
 
 ## Format du backlog JSON
 
-Structure du sujet ici :
+Structure imposée par le sujet :
 
 ```json
 {
@@ -55,14 +74,14 @@ Structure du sujet ici :
 - `projet` : texte non vide ;
 - `fonctionnalites` : liste non vide ; chaque élément a un `id` unique et un `titre`, tous deux non vides ;
 - Exemple complet dans `exemples/backlog.json` ;
-- Export final : `exemples/estimations.json` ; sauvegarde café : `exemples/sauvegarde.json` (produits en jouant une partie) ;
+- Export final : `exemples/estimations.json` ; sauvegarde café : `exemples/sauvegarde.json` (produits en jouant une partie).
 
 ## Organisation du code
 
 - `src/capi/backlog.py`, `src/capi/game.py` et `src/capi/rules.py` : logique (backlog, joueurs, votes, règles), sans entrée/sortie ;
 - `src/capi/persistence.py` : export des estimations, sauvegarde et reprise d'une partie (conversion JSON) ;
 - `src/capi/cli.py` : interface console, sans règle de jeu ;
-- `tests/` : tests pytest ;
+- `tests/` : tests pytest.
 
 ## Choix et limites
 
@@ -72,3 +91,4 @@ Structure du sujet ici :
 - Les fichiers JSON doivent suivre les formats décrits ci-dessus ; une sauvegarde avec une version ou une règle inconnue est refusée.
 - Au premier tour, toutes les règles exigent l'unanimité ; à partir du deuxième tour, la règle choisie s'applique.
 - La carte café suspend seulement une partie où tous les joueurs l'ont choisie ; elle n'est pas une difficulté estimée.
+- Le numéro du tour n'est pas sauvegardé : une pause café au deuxième tour ou au-delà reprend au premier tour, où l'unanimité est de nouveau exigée.

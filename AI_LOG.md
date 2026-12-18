@@ -30,9 +30,9 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : non
 ### 2026-11-23 : Export JSON, carte café (sauvegarde / reprise) et documentation dans la CI (US-05, CU-01 ext. 2b et 4a)
 
 - **Demande (résumé fidèle)** : à partir de la fiche S3, implémenter l'export JSON final (chaque fonctionnalité, sa difficulté, la règle choisie), la sauvegarde de l'état quand tous les joueurs jouent café et la reprise depuis un menu ; ajouter à la CI une étape pdoc qui publie la documentation en artefact. Tests et docstrings du moteur de règles non demandés à l'IA.
-- **Résultat** : à compléter (accepté / modifié / rejeté).
-- **Ce que nous avons vérifié** : à compléter. (L'IA a joué un scénario simulé : revote puis validation, pause café, reprise après un chemin de sauvegarde erroné, export final ; `pytest` vert ; pdoc lancé en local.)
-- **Ce que nous avons changé ou rejeté, et pourquoi** : à compléter.
+- **Résultat** : accepté
+- **Ce que nous avons vérifié** : l'IA a joué un scénario simulé
+- **Ce que nous avons changé ou rejeté, et pourquoi** : N
 
 ### 2026-12-18 : finalisation du rapport, contrôle des sauvegardes et compléments du dépôt
 
